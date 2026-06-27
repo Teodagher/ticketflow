@@ -1,4 +1,4 @@
-# Decision: Run this project on Ticketflow (Ticket-Driven Development)
+# Decision: Run this project on Ticket-Driven (Ticket-Driven Development)
 
 **Date:** 2026-01-01
 **Status:** Adopted
@@ -20,7 +20,7 @@ what to work on next.
 ## Alternatives considered
 - **Spec-driven (BMAD / Spec Kit style)** — heavy upfront spec ceremony per
   feature. Great for a single well-defined feature, heavy for a continuously
-  evolving project. Ticketflow is the lighter, agile counterpart.
+  evolving project. Ticket-Driven is the lighter, agile counterpart.
 - **Everything in one doc** — simplest, but mixes stable strategy with task
   churn and becomes unreadable. Rejected.
 - **A single growing `backlog.md`** — can't hand an agent one self-contained

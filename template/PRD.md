@@ -42,7 +42,7 @@ _TODO_
 
 | ID | Milestone | Status | Tickets |
 |----|-----------|--------|---------|
-| M0 | Repo + Ticketflow memory/backlog layer | ✅ done | — |
+| M0 | Repo + Ticket-Driven memory/backlog layer | ✅ done | — |
 | M1 | _First real milestone — describe it_ | ⬜ | [T-001](backlog/tickets/T-001-example.md) |
 | M2 | _…_ | ⬜ | — |
 
@@ -63,4 +63,4 @@ _TODO — link detailed design to `wiki/architecture/`._
 
 ## Changelog
 
-- _YYYY-MM-DD_ — PRD created from the Ticketflow template.
+- _YYYY-MM-DD_ — PRD created from the Ticket-Driven template.

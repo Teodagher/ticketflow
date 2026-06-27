@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ticketflow backlog tool — the single source of truth is the ticket files.
+Ticket-Driven backlog tool — the single source of truth is the ticket files.
 
 What it does:
   - Reads every backlog/tickets/T-*.md ticket (skips files starting with "_").
@@ -17,7 +17,7 @@ Exit codes:
   0  = clean
   1  = structural problems found (bad ticket, unknown milestone, etc.)
 
-This file is part of Ticketflow (Ticket-Driven Development). Created by Teo Dagher.
+This file is part of Ticket-Driven (Ticket-Driven Development). Created by Teo Dagher.
 """
 
 import os
