@@ -15,6 +15,23 @@ The 30-second version:
 | `backlog/board.md` | The live task list. **This tells you what to work on next.** |
 | `wiki/index.md` | Everything we've learned and decided. |
 
+## Hooks & the trust prompt (read this first)
+
+This project ships a **Claude Code hook** in `.claude/settings.json`. After every
+turn it runs `scripts/backlog.py` to rebuild `backlog/board.md` from the ticket
+files — that's what keeps the board from ever going stale.
+
+Two things to know the first time you open the project:
+
+1. **You have to approve the hook once.** For your safety, Claude Code never runs
+   a project's hooks automatically — the first time you open this folder it shows
+   the hook command and asks you to trust it. Approve it once and the board
+   rebuilds itself from then on. Until you do, the board just won't auto-update
+   (nothing breaks — you can always run the command by hand).
+2. **You need `python3` on your PATH.** The hook (and the commands below) call
+   `python3`. It ships with macOS and most Linux; on Windows install Python and
+   make sure `python3` resolves.
+
 ## Working on this project
 
 ```bash

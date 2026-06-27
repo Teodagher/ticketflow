@@ -77,11 +77,39 @@ They join through **milestone IDs**: `PRD.md` owns `M0, M1…`; every ticket nam
 the milestone it serves. The stable plan stays readable in seconds while the
 backlog grows without limit.
 
+## Get it / Install
+
+You don't clone this repo to use it — you run the scaffolder, which copies a
+fresh project (with hooks, scripts, and skills already wired up) into a folder
+you name. Pick whichever line fits you. All you need is **Node 16+**; `npx`
+downloads and runs the tool in one step, nothing stays installed.
+
+```bash
+# ① Recommended — scaffold a new project named "my-project"
+npx create-ticket-driven-dev my-project
+```
+
+```bash
+# ② Same thing via npm's create shortcut
+npm create ticket-driven-dev@latest my-project
+```
+
+```bash
+# ③ No npm registry at all — copy the template straight from GitHub
+npx degit Teodagher/ticket-driven-dev/template my-project
+```
+
+> Replace `my-project` with whatever you want the folder to be called. To
+> scaffold into the **current** folder, use `.` as the name (the folder must be
+> empty, or add `--force`).
+
 ## Quick start
 
 ```bash
-# scaffold a new project (Node 16+; works with no install via npx)
+# 1. scaffold a new project (Node 16+; works with no install via npx)
 npx create-ticket-driven-dev my-project
+
+# 2. go in and make it a git repo
 cd my-project
 git init && git add -A && git commit -m "Initial Ticket-Driven Dev scaffold"
 ```
@@ -92,8 +120,12 @@ Then open it in [Claude Code](https://claude.com/claude-code) and say:
 
 That's it. From then on, every session the agent reads the repo and knows what's next.
 
-> **No install at all?** You can also scaffold straight from GitHub:
-> `npx degit Teodagher/ticket-driven-dev/template my-project`
+> **First time you open it in Claude Code:** the project ships a Stop hook that
+> auto-rebuilds the board after every turn. For your safety, Claude Code won't
+> run any project hook until you **approve it once** — you'll see a trust prompt
+> on first open. Approve it and the self-healing board works automatically from
+> then on. (It also needs `python3` on your PATH.) See the project's own
+> `README.md` for details.
 
 ## What's in the box
 
