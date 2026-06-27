@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🎟️ Ticket-Driven
+# 🎟️ Ticket-Driven Dev
 
 ### A Ticket-Driven Development framework for AI agents
 
 **The agile, lightweight framework that gives your AI-run project a memory — so Claude opens the repo and always knows what to work on next.**
 
 ```bash
-npx create-ticket-driven my-project
+npx create-ticket-driven-dev my-project
 ```
 
 Created by **Teo Dagher** · MIT License
@@ -32,12 +32,12 @@ project that's still evolving.
 
 ## The idea: Ticket-Driven Development
 
-Ticket-Driven is the **agile** counterpart. Instead of one big spec up front, the
+Ticket-Driven Dev is the **agile** counterpart. Instead of one big spec up front, the
 unit of work is a **ticket**: small, self-contained, and carrying its own
 context. Work flows continuously — the agent pulls the next ticket and goes.
 Think **Kanban for AI agents**.
 
-|  | Spec-Driven (BMAD, Spec Kit) | **Ticket-Driven (Ticket-Driven)** |
+|  | Spec-Driven (BMAD, Spec Kit) | **Ticket-Driven Dev (Ticket-Driven Dev)** |
 |---|---|---|
 | **Unit of work** | A spec (a big doc) | A ticket (a small task) |
 | **When you plan** | Heavily, up front | Continuously, as you go |
@@ -81,9 +81,9 @@ backlog grows without limit.
 
 ```bash
 # scaffold a new project (Node 16+; works with no install via npx)
-npx create-ticket-driven my-project
+npx create-ticket-driven-dev my-project
 cd my-project
-git init && git add -A && git commit -m "Initial Ticket-Driven scaffold"
+git init && git add -A && git commit -m "Initial Ticket-Driven Dev scaffold"
 ```
 
 Then open it in [Claude Code](https://claude.com/claude-code) and say:
@@ -93,7 +93,7 @@ Then open it in [Claude Code](https://claude.com/claude-code) and say:
 That's it. From then on, every session the agent reads the repo and knows what's next.
 
 > **No install at all?** You can also scaffold straight from GitHub:
-> `npx degit Teodagher/ticket-driven/template my-project`
+> `npx degit Teodagher/ticket-driven-dev/template my-project`
 
 ## What's in the box
 
@@ -120,7 +120,7 @@ my-project/
       └─ knowledge-base/   # how the wiki/raw knowledge layer is maintained
 ```
 
-## Working in a Ticket-Driven project
+## Working in a Ticket-Driven Dev project
 
 ```bash
 python3 scripts/backlog.py          # rebuild the board + lint (auto-runs each turn)
@@ -142,7 +142,7 @@ memory stays consistent on its own.
 - **[Claude Code](https://claude.com/claude-code)** — the hooks and skills target it, but the
   structure is plain Markdown and works with any agent or by hand.
 
-## Why "Ticket-Driven"?
+## Why "Ticket-Driven Dev"?
 
 The name *is* the method: the unit of work is a **ticket** — small, self-contained,
 moving continuously — and the agent is driven by the next ticket on the board.
@@ -158,5 +158,5 @@ The knowledge-base layer is inspired by Andrej Karpathy's LLM-wiki idea —
 ---
 
 <div align="center">
-<sub>Ticket-Driven — give your AI-run project a memory.</sub>
+<sub>Ticket-Driven Dev — give your AI-run project a memory.</sub>
 </div>

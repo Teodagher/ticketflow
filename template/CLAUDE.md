@@ -30,7 +30,7 @@ If the task touches something not yet captured, capture it (see §3) before movi
 
 ## 2. The memory model (4 layers)
 
-The whole point of Ticket-Driven: split memory by **rate of change** so the stable
+The whole point of Ticket-Driven Dev: split memory by **rate of change** so the stable
 strategy is never buried under fast-churning task updates.
 
 | Layer | File / dir | Who owns it | Changes |

@@ -1,9 +1,9 @@
 {
-  "name": "create-ticket-driven",
+  "name": "create-ticket-driven-dev",
   "version": "0.1.0",
   "description": "Scaffold a Ticket-Driven Development project — the agile, lightweight memory + backlog framework that lets an AI agent always know what to work on next.",
   "bin": {
-    "create-ticket-driven": "bin/cli.js"
+    "create-ticket-driven-dev": "bin/cli.js"
   },
   "files": [
     "bin",
@@ -13,7 +13,7 @@
     "test": "node bin/cli.js --help"
   },
   "keywords": [
-    "ticket-driven",
+    "ticket-driven-dev",
     "ticket-driven-development",
     "claude-code",
     "ai-agents",
@@ -28,11 +28,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Teodagher/ticket-driven.git"
+    "url": "git+https://github.com/Teodagher/ticket-driven-dev.git"
   },
-  "homepage": "https://github.com/Teodagher/ticket-driven#readme",
+  "homepage": "https://github.com/Teodagher/ticket-driven-dev#readme",
   "bugs": {
-    "url": "https://github.com/Teodagher/ticket-driven/issues"
+    "url": "https://github.com/Teodagher/ticket-driven-dev/issues"
   },
   "engines": {
     "node": ">=16"

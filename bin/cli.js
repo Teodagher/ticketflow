@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * create-ticket-driven — scaffold a new Ticket-Driven Development project.
+ * create-ticket-driven-dev — scaffold a new Ticket-Driven Development project.
  *
- *   npx create-ticket-driven my-project
- *   npm create ticket-driven@latest my-project
+ *   npx create-ticket-driven-dev my-project
+ *   npm create ticket-driven-dev@latest my-project
  *
  * Zero dependencies. Copies the bundled template/ into a target directory,
  * stamps the project name, and prints next steps.
  *
- * Ticket-Driven — created by Teo Dagher. MIT License.
+ * Ticket-Driven Dev — created by Teo Dagher. MIT License.
  */
 
 const fs = require("fs");
@@ -23,22 +23,22 @@ const force = args.includes("--force") || args.includes("-f");
 
 if (args.includes("--help") || args.includes("-h")) {
   console.log(`
-create-ticket-driven — scaffold a Ticket-Driven Development project
+create-ticket-driven-dev — scaffold a Ticket-Driven Development project
 
 Usage:
-  npx create-ticket-driven <project-directory> [--force]
+  npx create-ticket-driven-dev <project-directory> [--force]
 
 Options:
   --force, -f   Allow scaffolding into a non-empty directory
   --help, -h    Show this help
 
 Example:
-  npx create-ticket-driven my-app
+  npx create-ticket-driven-dev my-app
 `);
   process.exit(0);
 }
 
-if (!target) target = "ticket-driven-project";
+if (!target) target = "ticket-driven-dev-project";
 
 const dest = path.resolve(process.cwd(), target);
 const projectName = path
@@ -75,7 +75,7 @@ function stampProjectName(file) {
   fs.writeFileSync(file, text);
 }
 
-console.log(`\n🎟️  Creating a Ticket-Driven project in ${dest}\n`);
+console.log(`\n🎟️  Creating a Ticket-Driven Dev project in ${dest}\n`);
 
 copyDir(TEMPLATE_DIR, dest);
 
@@ -108,7 +108,7 @@ try {
 console.log(`✓ Done. Next steps:
 
   cd ${target}
-  git init && git add -A && git commit -m "Initial Ticket-Driven scaffold"
+  git init && git add -A && git commit -m "Initial Ticket-Driven Dev scaffold"
 
 Then open the project in Claude Code and say:
   "Read CLAUDE.md and help me fill in the PRD."
@@ -116,5 +116,5 @@ Then open the project in Claude Code and say:
 The agent reads PRD.md → backlog/board.md → wiki/index.md and always knows
 what to work on next.
 
-Docs: https://github.com/Teodagher/ticket-driven
+Docs: https://github.com/Teodagher/ticket-driven-dev
 `);

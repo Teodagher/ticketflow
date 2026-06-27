@@ -12,7 +12,7 @@ blocked_by: []
 # T-001 — Fill in the PRD and write the first real ticket
 
 ## Goal
-Turn this fresh Ticket-Driven scaffold into a real project: fill in `PRD.md` (vision,
+Turn this fresh Ticket-Driven Dev scaffold into a real project: fill in `PRD.md` (vision,
 goals, milestones) and replace this example ticket with the first genuine unit of
 work. This ticket exists so you can see the full shape of a ticket — delete it once
 you've got your own.
@@ -32,4 +32,4 @@ asking questions._
 - Record any design decision you make in `wiki/decisions/` (copy its `_TEMPLATE.md`).
 
 ## Work log
-- 2026-01-01 — created from the Ticket-Driven template (delete me once real work starts).
+- 2026-01-01 — created from the Ticket-Driven Dev template (delete me once real work starts).

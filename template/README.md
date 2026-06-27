@@ -1,6 +1,6 @@
 # <PROJECT>
 
-> A [Ticket-Driven](https://github.com/Teodagher/ticket-driven) project — Ticket-Driven Development for AI agents.
+> A [Ticket-Driven Dev](https://github.com/Teodagher/ticket-driven-dev) project — Ticket-Driven Development for AI agents.
 
 ## Start here
 
@@ -30,4 +30,4 @@ in, done — the board regenerates itself. Never edit `backlog/board.md` by hand
 
 ---
 
-_Scaffolded with Ticket-Driven. Created by Teo Dagher._
+_Scaffolded with Ticket-Driven Dev. Created by Teo Dagher._

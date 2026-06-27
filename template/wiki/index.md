@@ -10,7 +10,7 @@ Decision records — what we chose and why.
 
 | Article | Summary | Updated |
 |---------|---------|---------|
-| [Adopt Ticket-Driven](decisions/2026-01-01-adopt-ticket-driven.md) | Why this project tracks work as tickets + layered memory | 2026-01-01 |
+| [Adopt Ticket-Driven Dev](decisions/2026-01-01-adopt-ticket-driven-dev.md) | Why this project tracks work as tickets + layered memory | 2026-01-01 |
 
 <!-- Add topic sections as the project grows, e.g.:
 
