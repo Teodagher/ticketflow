@@ -17,6 +17,18 @@ _TODO: describe the project in 2–3 sentences. The full plan lives in `PRD.md`.
 
 ---
 
+## 0. First run — onboard before anything else
+
+If this section's placeholder above (and the `_TODO_`s in `PRD.md`) are still
+unfilled, the project hasn't been set up yet. **Do not start coding.** Run the
+**`onboarding`** skill (`.claude/skills/onboarding/SKILL.md`) — or just tell the
+user *"let's onboard"*. It asks one thing first — **new project, or adding this
+to an existing codebase?** — and runs the matching setup flow, filling in this
+file, `PRD.md`, and the first tickets **for** the user from a short Q&A. Once the
+placeholders are filled, skip this and follow the read order below.
+
+---
+
 ## 1. Read order at the start of EVERY session
 
 Before writing code or answering planning questions, read in this order:

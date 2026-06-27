@@ -1,12 +1,20 @@
 #!/usr/bin/env node
 /**
- * create-ticket-driven-dev — scaffold a new Ticket-Driven Development project.
+ * create-ticket-driven-dev — scaffold a Ticket-Driven Development project.
  *
- *   npx create-ticket-driven-dev my-project
- *   npm create ticket-driven-dev@latest my-project
+ *   npx create-ticket-driven-dev my-project   # new project in a fresh folder
+ *   npm create ticket-driven-dev@latest my-app
+ *   cd existing-project && npx create-ticket-driven-dev .   # add to existing code
  *
  * Zero dependencies. Copies the bundled template/ into a target directory,
  * stamps the project name, and prints next steps.
+ *
+ * NON-DESTRUCTIVE: when the target already contains files (an existing project),
+ * nothing you already have is overwritten. Files that don't exist are added,
+ * .gitignore lines are appended, and if you already have a CLAUDE.md the
+ * Ticket-Driven Dev operating manual is saved next to it as
+ * CLAUDE.ticket-driven-dev.md for the onboarding step to merge. Use --force to
+ * overwrite conflicts instead of skipping them.
  *
  * Ticket-Driven Dev — created by Teo Dagher. MIT License.
  */
@@ -15,6 +23,7 @@ const fs = require("fs");
 const path = require("path");
 
 const TEMPLATE_DIR = path.join(__dirname, "..", "template");
+const SIDECAR_CLAUDE = "CLAUDE.ticket-driven-dev.md";
 
 // ---- tiny arg parsing -------------------------------------------------------
 const args = process.argv.slice(2).filter((a) => a !== "--");
@@ -28,12 +37,18 @@ create-ticket-driven-dev — scaffold a Ticket-Driven Development project
 Usage:
   npx create-ticket-driven-dev <project-directory> [--force]
 
+  <project-directory>  Folder to create or add to. Use "." for the current
+                       folder (e.g. to add Ticket-Driven Dev to an existing
+                       project: cd my-app && npx create-ticket-driven-dev .).
+
 Options:
-  --force, -f   Allow scaffolding into a non-empty directory
+  --force, -f   Overwrite files that already exist (default: keep yours, add
+                only what's missing — safe to run inside an existing project)
   --help, -h    Show this help
 
-Example:
-  npx create-ticket-driven-dev my-app
+Examples:
+  npx create-ticket-driven-dev my-app          # brand-new project
+  cd my-app && npx create-ticket-driven-dev .   # add to an existing codebase
 `);
   process.exit(0);
 }
@@ -46,26 +61,43 @@ const projectName = path
   .replace(/[-_]+/g, " ")
   .replace(/\b\w/g, (c) => c.toUpperCase());
 
-// ---- safety checks ----------------------------------------------------------
-if (fs.existsSync(dest)) {
-  const entries = fs.readdirSync(dest).filter((e) => e !== ".git");
-  if (entries.length && !force) {
-    console.error(
-      `\n✖ Directory "${target}" already exists and is not empty.\n` +
-        `  Use --force to scaffold into it anyway.\n`
-    );
-    process.exit(1);
+// Is this an existing project (non-empty target, ignoring .git)?
+const isExisting =
+  fs.existsSync(dest) &&
+  fs.readdirSync(dest).filter((e) => e !== ".git").length > 0;
+
+// ---- recursive, non-destructive copy ---------------------------------------
+// Returns a summary so we can tailor the closing message.
+const summary = { added: [], skipped: [], sidecar: false, gitignore: "created" };
+
+function copyFile(src, dst, relName) {
+  if (!fs.existsSync(dst) || force) {
+    fs.copyFileSync(src, dst);
+    summary.added.push(relName);
+    return;
   }
+  // Destination exists and we're not forcing — keep the user's file.
+  // The operating manual is essential, so when a CLAUDE.md already exists we
+  // drop ours alongside it for the onboarding step to merge, rather than lose it.
+  if (relName === "CLAUDE.md") {
+    const sidecar = path.join(path.dirname(dst), SIDECAR_CLAUDE);
+    if (!fs.existsSync(sidecar)) {
+      fs.copyFileSync(src, sidecar);
+      summary.sidecar = true;
+    }
+    return;
+  }
+  summary.skipped.push(relName);
 }
 
-// ---- recursive copy ---------------------------------------------------------
-function copyDir(src, dst) {
+function copyDir(src, dst, rel = "") {
   fs.mkdirSync(dst, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const s = path.join(src, entry.name);
     const d = path.join(dst, entry.name);
-    if (entry.isDirectory()) copyDir(s, d);
-    else fs.copyFileSync(s, d);
+    const r = rel ? `${rel}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) copyDir(s, d, r);
+    else copyFile(s, d, r);
   }
 }
 
@@ -75,26 +107,60 @@ function stampProjectName(file) {
   fs.writeFileSync(file, text);
 }
 
-console.log(`\n🎟️  Creating a Ticket-Driven Dev project in ${dest}\n`);
+console.log(
+  isExisting
+    ? `\n🎟️  Adding Ticket-Driven Dev to your project in ${dest}\n`
+    : `\n🎟️  Creating a Ticket-Driven Dev project in ${dest}\n`
+);
 
 copyDir(TEMPLATE_DIR, dest);
 
-// Stamp the project name into the docs the agent reads first.
-["CLAUDE.md", "PRD.md", "README.md"].forEach((f) =>
-  stampProjectName(path.join(dest, f))
-);
+// Stamp the project name into whichever docs we actually wrote (absent ones
+// only — never rewrite a file the user already had).
+["CLAUDE.md", "PRD.md", "README.md", SIDECAR_CLAUDE].forEach((f) => {
+  if (summary.added.includes(f) || (f === SIDECAR_CLAUDE && summary.sidecar)) {
+    stampProjectName(path.join(dest, f));
+  }
+});
 
-// Ensure a .gitignore exists even when published via npm (npm strips files
-// literally named .gitignore from the package tarball).
+// .gitignore: npm strips files literally named .gitignore from the published
+// tarball, so the template copy may not arrive. Ensure ours is present, and on
+// an existing project append only the lines that are missing (never clobber).
 const gitignore = path.join(dest, ".gitignore");
+const OURS = [
+  "# OS / editor",
+  ".DS_Store",
+  "*.swp",
+  "",
+  "# Python",
+  "__pycache__/",
+  "*.pyc",
+  "",
+  "# Node",
+  "node_modules/",
+  ".env",
+  ".env.local",
+];
 if (!fs.existsSync(gitignore)) {
-  fs.writeFileSync(
-    gitignore,
-    "# OS / editor\n.DS_Store\n*.swp\n\n# Python\n__pycache__/\n*.pyc\n\n# Node\nnode_modules/\n.env\n.env.local\n"
-  );
+  fs.writeFileSync(gitignore, OURS.join("\n") + "\n");
+  summary.gitignore = "created";
+} else {
+  const existing = fs.readFileSync(gitignore, "utf8");
+  const have = new Set(existing.split(/\r?\n/).map((l) => l.trim()));
+  const missing = OURS.filter((l) => l.trim() && !have.has(l.trim()));
+  if (missing.length) {
+    const sep = existing.endsWith("\n") ? "" : "\n";
+    fs.appendFileSync(
+      gitignore,
+      `${sep}\n# Ticket-Driven Dev\n${missing.join("\n")}\n`
+    );
+    summary.gitignore = "appended";
+  } else {
+    summary.gitignore = "unchanged";
+  }
 }
 
-// Regenerate the board so it shows the new project's name.
+// Regenerate the board so it reflects the project.
 try {
   require("child_process").execFileSync(
     "python3",
@@ -105,16 +171,46 @@ try {
   /* python3 not on PATH — the Stop hook will rebuild the board later */
 }
 
-console.log(`✓ Done. Next steps:
+// ---- closing message --------------------------------------------------------
+const cdLine = target === "." ? "" : `  cd ${target}\n`;
 
-  cd ${target}
-  git init && git add -A && git commit -m "Initial Ticket-Driven Dev scaffold"
+if (isExisting) {
+  console.log(`✓ Done. Ticket-Driven Dev was added alongside your project — nothing you
+  already had was overwritten.${
+    summary.sidecar
+      ? `\n\n  ⚠ You already had a CLAUDE.md, so the operating manual was saved as\n    ${SIDECAR_CLAUDE}. Onboarding will merge it into yours.`
+      : ""
+  }
 
-Then open the project in Claude Code and say:
-  "Read CLAUDE.md and help me fill in the PRD."
+Next steps:
 
-The agent reads PRD.md → backlog/board.md → wiki/index.md and always knows
-what to work on next.
+${cdLine}  Open the project in Claude Code and say:
+    "Onboard my existing project onto Ticket-Driven Dev."
+
+  The agent reads your codebase and drafts PRD.md, the backlog board, and the
+  wiki *with you* — capturing what already exists and what's next. It won't
+  touch your code.
+
+⚠ First time in Claude Code: it shows a one-time trust prompt before running the
+  board-rebuild hook. Approve it once and the board stays up to date automatically.
 
 Docs: https://github.com/Teodagher/ticket-driven-dev
 `);
+} else {
+  console.log(`✓ Done. Next steps:
+
+${cdLine}  git init && git add -A && git commit -m "Initial Ticket-Driven Dev scaffold"
+
+Then open the project in Claude Code and say:
+  "Onboard me onto Ticket-Driven Dev."
+
+The agent asks a few questions and fills in CLAUDE.md, PRD.md, and your first
+tickets for you — then every session it reads PRD.md → backlog/board.md →
+wiki/index.md and always knows what to work on next.
+
+⚠ First time in Claude Code: it shows a one-time trust prompt before running the
+  board-rebuild hook. Approve it once and the board stays up to date automatically.
+
+Docs: https://github.com/Teodagher/ticket-driven-dev
+`);
+}

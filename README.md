@@ -99,9 +99,23 @@ npm create ticket-driven-dev@latest my-project
 npx degit Teodagher/ticket-driven-dev/template my-project
 ```
 
-> Replace `my-project` with whatever you want the folder to be called. To
-> scaffold into the **current** folder, use `.` as the name (the folder must be
-> empty, or add `--force`).
+> Replace `my-project` with whatever you want the folder to be called.
+
+### Already have a project? Add it to existing code
+
+Ticket-Driven Dev works just as well bolted onto a codebase you've already
+started. Run the scaffolder **inside** your project with `.` as the target:
+
+```bash
+cd my-existing-app
+npx create-ticket-driven-dev .
+```
+
+This is **non-destructive** — nothing you already have is overwritten. It only
+adds the missing pieces (`PRD.md`, `backlog/`, `wiki/`, `scripts/`, `.claude/`),
+appends its lines to your `.gitignore`, and if you already have a `CLAUDE.md` it
+drops the operating manual beside it for onboarding to merge. (Use `--force`
+only if you actually want to overwrite conflicts.)
 
 ## Quick start
 
@@ -116,9 +130,25 @@ git init && git add -A && git commit -m "Initial Ticket-Driven Dev scaffold"
 
 Then open it in [Claude Code](https://claude.com/claude-code) and say:
 
-> "Read CLAUDE.md and help me fill in the PRD."
+> "Onboard me onto Ticket-Driven Dev."
 
-That's it. From then on, every session the agent reads the repo and knows what's next.
+## Onboarding fills it in for you
+
+A fresh scaffold ships with placeholders (`CLAUDE.md`'s "What this project is",
+the PRD's vision/goals/milestones). **You don't fill these in by hand** — the
+bundled **`onboarding` skill** does it with you. On first run it asks one thing —
+**brand-new project, or adding this to an existing codebase?** — and runs the
+matching flow:
+
+- **New project** → a few quick questions (what you're building, for whom, the
+  first milestone), then it writes `CLAUDE.md`, `PRD.md`, and your first real
+  tickets for you.
+- **Existing codebase** → it *reads your code* (README, manifests, structure,
+  recent commits), drafts the PRD/board/wiki from what's actually there, confirms
+  with you, and captures the present + next work as tickets — without touching
+  your code.
+
+From then on, every session the agent reads the repo and knows what's next.
 
 > **First time you open it in Claude Code:** the project ships a Stop hook that
 > auto-rebuilds the board after every turn. For your safety, Claude Code won't
@@ -149,6 +179,7 @@ my-project/
 └─ .claude/
    ├─ settings.json       # Stop hook → rebuilds the board every turn
    └─ skills/
+      ├─ onboarding/       # first-run setup wizard (new vs existing project)
       └─ knowledge-base/   # how the wiki/raw knowledge layer is maintained
 ```
 

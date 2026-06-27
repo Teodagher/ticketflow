@@ -2,6 +2,21 @@
 
 > A [Ticket-Driven Dev](https://github.com/Teodagher/ticket-driven-dev) project — Ticket-Driven Development for AI agents.
 
+## First run: onboarding
+
+This project starts with placeholders (the "What this project is" line in
+`CLAUDE.md`, and the vision/goals/milestones in `PRD.md`). **You don't fill these
+in by hand.** Open the project in [Claude Code](https://claude.com/claude-code)
+and say:
+
+> "Onboard me onto Ticket-Driven Dev."
+
+The bundled `onboarding` skill takes over. It first asks whether this is a
+**brand-new project** or you're **adding Ticket-Driven Dev to an existing
+codebase**, then runs the matching flow — asking a few questions (or reading your
+existing code) and filling in `CLAUDE.md`, `PRD.md`, and your first tickets for
+you. After that, the read order below is all you need.
+
 ## Start here
 
 If you're an AI agent (or a human): read **`CLAUDE.md`** first. It defines the

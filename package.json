@@ -1,6 +1,6 @@
 {
   "name": "create-ticket-driven-dev",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Scaffold a Ticket-Driven Development project — the agile, lightweight memory + backlog framework that lets an AI agent always know what to work on next.",
   "bin": {
     "create-ticket-driven-dev": "bin/cli.js"
