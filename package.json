@@ -1,0 +1,40 @@
+{
+  "name": "create-ticketflow",
+  "version": "0.1.0",
+  "description": "Scaffold a Ticket-Driven Development project — the agile, lightweight memory + backlog framework that lets an AI agent always know what to work on next.",
+  "bin": {
+    "create-ticketflow": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "template"
+  ],
+  "scripts": {
+    "test": "node bin/cli.js --help"
+  },
+  "keywords": [
+    "ticketflow",
+    "ticket-driven-development",
+    "claude-code",
+    "ai-agents",
+    "agentic",
+    "scaffold",
+    "backlog",
+    "project-memory",
+    "spec-driven-development",
+    "bmad"
+  ],
+  "author": "Teo Dagher",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Teodagher/ticketflow.git"
+  },
+  "homepage": "https://github.com/Teodagher/ticketflow#readme",
+  "bugs": {
+    "url": "https://github.com/Teodagher/ticketflow/issues"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

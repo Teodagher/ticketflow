@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Node (if you add a stack later)
+node_modules/
+.env
+.env.local

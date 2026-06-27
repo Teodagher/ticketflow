@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+*.swp
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+
+# local scratch
+/tmp-test/
+*.tgz
